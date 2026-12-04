@@ -1,7 +1,11 @@
 -- 自动括号、引号
-pack_add({
-	"windwp/nvim-autopairs",
-})
+
+return {
+	{
+		"windwp/nvim-autopairs",
+		lazy = true,
+		event = "InsertEnter",
+		config = function()
 
 -- 导入 nvim-autopairs 插件
 local npairs = require("nvim-autopairs")
@@ -29,3 +33,6 @@ npairs.add_rules({
 		return backtick_count % 2 == 1
 	end),
 })
+		end,
+	},
+}

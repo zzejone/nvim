@@ -1,6 +1,37 @@
-pack_add({
-	"stevearc/conform.nvim",
-})
+return {
+	{
+		"stevearc/conform.nvim",
+		lazy = true,
+		event = { "BufReadPre", "BufNewFile" },
+		init = function()
+			nvim.key.group("<leader>T", "切换")
+		end,
+		keys = {
+			{
+				"<leader>lf",
+				function()
+					require("conform").format()
+				end,
+				desc = "格式化当前文档",
+			},
+			{
+				"<leader>Tf",
+				function()
+					if vim.b.disable_autoformat or vim.g.disable_autoformat then
+						-- FormatDisable! will disable formatting just for this buffer
+						vim.b.disable_autoformat = false
+						vim.g.disable_autoformat = false
+						vim.notify("disable auto format")
+					else
+						vim.b.disable_autoformat = true
+						vim.g.disable_autoformat = true
+						vim.notify("enable auto format")
+					end
+				end,
+				desc = "切换自动格式化",
+			},
+		},
+		config = function()
 
 require("conform").setup({
 	format_on_save = {
@@ -62,21 +93,6 @@ require("conform").setup({
 		},
 	},
 })
-
-nvim.key.map("n", "<leader>lf", function()
-	require("conform").format()
-end, { desc = "格式化当前文档" })
-
-nvim.key.group("<leader>T", "切换")
-nvim.key.map("n", "<leader>Tf", function()
-	if vim.b.disable_autoformat or vim.g.disable_autoformat then
-		-- FormatDisable! will disable formatting just for this buffer
-		vim.b.disable_autoformat = false
-		vim.g.disable_autoformat = false
-		vim.notify("disable auto format")
-	else
-		vim.b.disable_autoformat = true
-		vim.g.disable_autoformat = true
-		vim.notify("enable auto format")
-	end
-end, { desc = "切换自动格式化" })
+		end,
+	},
+}

@@ -1,6 +1,8 @@
-pack_add({
-	"akinsho/bufferline.nvim",
-})
+return {
+	{
+		"akinsho/bufferline.nvim",
+		lazy = false,
+		config = function()
 
 require("bufferline").setup({
 	options = {
@@ -22,3 +24,6 @@ require("nvim-web-devicons").setup({
 		typ = { icon = "󰰥", color = "#239dad", name = "typst" },
 	},
 })
+		end,
+	},
+}

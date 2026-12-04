@@ -1,4 +1,8 @@
-pack_add("folke/which-key.nvim")
+return {
+	{
+		"folke/which-key.nvim",
+		lazy = false,
+		config = function()
 
 require("which-key").setup({
 	delay = 10,
@@ -14,3 +18,6 @@ local key = nvim.key
 key.setup(function(spec)
 	require("which-key").add(spec)
 end)
+		end,
+	},
+}

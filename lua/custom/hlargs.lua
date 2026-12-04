@@ -1,7 +1,11 @@
-pack_add({
+return {
 	-- 变量高亮
-	"m-demare/hlargs.nvim",
-})
+	{
+		"m-demare/hlargs.nvim",
+		lazy = true,
+		event = { "BufReadPre", "BufNewFile" },
+		config = function()
+
 require("hlargs").setup({
 	color = "#ef9062",
 	highlight = {},
@@ -37,3 +41,6 @@ require("hlargs").setup({
 		},
 	},
 })
+		end,
+	},
+}

@@ -1,6 +1,9 @@
-pack_add({
-        "lewis6991/gitsigns.nvim",
-})
+return {
+	{
+		"lewis6991/gitsigns.nvim",
+		lazy = true,
+		event = { "BufReadPre", "BufNewFile" },
+		config = function()
 
 require("gitsigns").setup {
     signs = {
@@ -17,4 +20,7 @@ require("gitsigns").setup {
         topdelete = { text = "‾" },
         changedelete = { text = "~" },
     },
+}
+		end,
+	},
 }

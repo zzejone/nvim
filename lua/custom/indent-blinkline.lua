@@ -1,6 +1,9 @@
-pack_add({
-	"lukas-reineke/indent-blankline.nvim",
-})
+return {
+	{
+		"lukas-reineke/indent-blankline.nvim",
+		lazy = true,
+		event = { "BufReadPre", "BufNewFile" },
+		config = function()
 
 local highlight = {
 	"RainbowRed",
@@ -26,3 +29,6 @@ hooks.register(hooks.type.HIGHLIGHT_SETUP, function()
 end)
 
 require("ibl").setup({ indent = { highlight = highlight } })
+		end,
+	},
+}

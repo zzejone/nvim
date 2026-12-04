@@ -1,16 +1,49 @@
-pack_add({
-	"nvim-lua/plenary.nvim",
-	"nvim-tree/nvim-web-devicons",
-	"nvim-telescope/telescope-fzf-native.nvim",
-	"nvim-telescope/telescope.nvim",
-})
-
 local function cwd()
 	return vim.fn.getcwd()
 end
-local function project_root()
-	return vim.fs.root(0, { ".git", "go.mod", "package.json", "pnpm-workspace.yaml" }) or vim.fn.getcwd()
-end
+
+return {
+	{ "nvim-lua/plenary.nvim", lazy = false },
+	{ "nvim-tree/nvim-web-devicons", lazy = false },
+	{
+		"nvim-telescope/telescope.nvim",
+		lazy = true,
+		cmd = "Telescope",
+		dependencies = {
+			"nvim-telescope/telescope-fzf-native.nvim",
+		},
+		init = function()
+			nvim.key.group("<leader>s", "搜索")
+			nvim.key.group("<leader>f", "文件")
+			nvim.key.group("<leader>b", "buffer")
+			nvim.key.group("<leader>l", "language")
+			nvim.key.group("<leader>lp", "lsp")
+		end,
+		keys = {
+			{
+				"<leader>sf",
+				function()
+					require("telescope.builtin").find_files({ cwd = cwd(), hidden = true })
+				end,
+				desc = "搜索文件",
+			},
+			{
+				"<leader>ss",
+				function()
+					require("telescope.builtin").live_grep({ cwd = cwd() })
+				end,
+				desc = "搜索文本",
+			},
+			{ "<leader>fr", "<cmd>Telescope oldfiles<cr>", desc = "最近打开" },
+			{ "<leader>bs", "<cmd>Telescope buffers<cr>", desc = "buffer" },
+			{ "<leader>fh", "<cmd>Telescope help_tags<cr>", desc = "帮助" },
+			{ "<leader>lpd", "<cmd>Telescope lsp_document_symbols<cr>", desc = "lsp document symbols" },
+			{ "<leader>lpi", "<cmd>Telescope lsp_references<cr>", desc = "lsp references" },
+			{ "<leader>ld", "<cmd>Telescope diagnostics<cr>", desc = "diagnostics" },
+			{ "<leader>nh", "<cmd>Telescope notify<cr>", desc = "通知历史" },
+			{ "?", "<cmd>Telescope builtin<cr>", desc = "telescope pickers" },
+		},
+		config = function()
 
 local telescope = require("telescope")
 local actions = require("telescope.actions")
@@ -101,25 +134,6 @@ telescope.setup({
 		},
 	},
 })
-
-nvim.key.group("<leader>s", "搜索")
-nvim.key.group("<leader>f", "文件")
-nvim.key.group("<leader>b", "buffer")
-nvim.key.group("<leader>l", "language")
-nvim.key.group("<leader>lp", "lsp")
-
-nvim.key.map("n", "<leader>sf", function()
-	require("telescope.builtin").find_files({ cwd = cwd(), hidden = true })
-end, { desc = "搜索文件" })
-
-nvim.key.map("n", "<leader>ss", function()
-	require("telescope.builtin").live_grep({ cwd = cwd() })
-end, { desc = "搜索文本" })
-
-nvim.key.map("n", "<leader>fr", "<cmd>Telescope oldfiles<cr>", { desc = "最近打开" })
-nvim.key.map("n", "<leader>bs", "<cmd>Telescope buffers<cr>", { desc = "buffer" })
-nvim.key.map("n", "<leader>fh", "<cmd>Telescope help_tags<cr>", { desc = "帮助" })
-nvim.key.map("n", "<leader>lpd", "<cmd>Telescope lsp_document_symbols<cr>", { desc = "lsp document symbols" })
-nvim.key.map("n", "<leader>lpi", "<cmd>Telescope lsp_references<cr>", { desc = "lsp references" })
-nvim.key.map("n", "<leader>ld", "<cmd>Telescope diagnostics<cr>", { desc = "diagnostics" })
-nvim.key.map("n", "?", "<cmd>Telescope builtin<cr>", { desc = "telescope pickers" })
+		end,
+	},
+}

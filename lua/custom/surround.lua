@@ -1,6 +1,9 @@
-pack_add({
-	"kylechui/nvim-surround",
-})
+return {
+	{
+		"kylechui/nvim-surround",
+		lazy = false,
+		config = function()
+
 require("nvim-surround").setup({
 	-- Configuration here, or leave empty to use defaults
 })
@@ -20,3 +23,6 @@ require("help").add(
     delete(functi*on calls)     dsf             function calls
 ]]
 )
+		end,
+	},
+}

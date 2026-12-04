@@ -1,11 +1,69 @@
-pack_add({
-	"https://github.com/mfussenegger/nvim-dap",
-	"https://github.com/rcarriga/nvim-dap-ui",
-	"https://github.com/nvim-neotest/nvim-nio",
-	"https://github.com/mason-org/mason.nvim",
-	"https://github.com/jay-babu/mason-nvim-dap.nvim",
-	"https://github.com/leoluz/nvim-dap-go",
-})
+return {
+	{
+		"https://github.com/mfussenegger/nvim-dap",
+		lazy = true,
+		dependencies = {
+			"https://github.com/rcarriga/nvim-dap-ui",
+			"https://github.com/nvim-neotest/nvim-nio",
+			"https://github.com/mason-org/mason.nvim",
+			"https://github.com/jay-babu/mason-nvim-dap.nvim",
+			"https://github.com/leoluz/nvim-dap-go",
+		},
+		init = function()
+			nvim.key.group("<leader>d", "debug")
+		end,
+		keys = {
+			{
+				"<F5>",
+				function()
+					require("dap").continue()
+				end,
+				desc = "Debug: Start/Continue",
+			},
+			{
+				"<F1>",
+				function()
+					require("dap").step_into()
+				end,
+				desc = "Debug: Step Into",
+			},
+			{
+				"<F8>",
+				function()
+					require("dap").step_over()
+				end,
+				desc = "Debug: Step Over",
+			},
+			{
+				"<F9>",
+				function()
+					require("dap").step_out()
+				end,
+				desc = "Debug: Step Out",
+			},
+			{
+				"<leader>db",
+				function()
+					require("dap").toggle_breakpoint()
+				end,
+				desc = "Debug: Toggle Breakpoint",
+			},
+			{
+				"<leader>dB",
+				function()
+					require("dap").set_breakpoint(vim.fn.input("Breakpoint condition: "))
+				end,
+				desc = "Debug: Set Breakpoint",
+			},
+			{
+				"<F7>",
+				function()
+					require("dapui").toggle()
+				end,
+				desc = "Debug: See last session result.",
+			},
+		},
+		config = function()
 
 require("help").add(
 	"debug",
@@ -17,30 +75,6 @@ F8      step over
 f9      step out
 ]]
 )
-
-nvim.key.group("<leader>d", "debug")
--- Basic debugging keymaps, feel free to change to your liking!
-nvim.key.map("n", "<F5>", function()
-	require("dap").continue()
-end, { desc = "Debug: Start/Continue" })
-nvim.key.map("n", "<F1>", function()
-	require("dap").step_into()
-end, { desc = "Debug: Step Into" })
-nvim.key.map("n", "<F8>", function()
-	require("dap").step_over()
-end, { desc = "Debug: Step Over" })
-nvim.key.map("n", "<F9>", function()
-	require("dap").step_out()
-end, { desc = "Debug: Step Out" })
-nvim.key.map("n", "<leader>db", function()
-	require("dap").toggle_breakpoint()
-end, { desc = "Debug: Toggle Breakpoint" })
-nvim.key.map("n", "<leader>dB", function()
-	require("dap").set_breakpoint(vim.fn.input("Breakpoint condition: "))
-end, { desc = "Debug: Set Breakpoint" })
-nvim.key.map("n", "<F7>", function()
-	require("dapui").toggle()
-end, { desc = "Debug: See last session result." })
 
 local dap = require("dap")
 local dapui = require("dapui")
@@ -117,3 +151,6 @@ vim.fn.sign_define(
 	{ text = "󰃤", texthl = "DapBreakpointRejected", linehl = "", numhl = "" }
 )
 vim.fn.sign_define("DapStopped", { text = "󰁕", texthl = "DapStopped", linehl = "DapStopped", numhl = "DapStopped" })
+		end,
+	},
+}

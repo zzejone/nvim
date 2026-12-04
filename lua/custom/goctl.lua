@@ -1,6 +1,8 @@
-pack_add({
-	"fahmiauliarahman/goctl.nvim",
-})
+return {
+	{
+		"fahmiauliarahman/goctl.nvim",
+		lazy = false,
+		config = function()
 
 require("goctl").setup({
 	format_on_save = true,
@@ -9,3 +11,6 @@ require("goctl").setup({
 	enable_keymaps = true,
 	remove_struct_keyword = true,
 })
+		end,
+	},
+}

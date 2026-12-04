@@ -1,9 +1,15 @@
 -- UI 美化
-pack_add({
-	"MunifTanjim/nui.nvim",
-	"rcarriga/nvim-notify",
-	"folke/noice.nvim",
-})
+
+return {
+	{ "MunifTanjim/nui.nvim", lazy = false },
+	{ "rcarriga/nvim-notify", lazy = false },
+	{
+		"folke/noice.nvim",
+		lazy = false,
+		init = function()
+			nvim.key.group("<leader>n", "notify")
+		end,
+		config = function()
 
 require("noice").setup({
 	lsp = {
@@ -59,5 +65,6 @@ require("notify").setup({
 	level = vim.log.levels.ERROR,
 })
 
-nvim.key.group("<leader>n", "notify")
-nvim.key.map("n", "<leader>nh", "<cmd>Telescope notify<cr>", { desc = "通知历史" })
+		end,
+	},
+}

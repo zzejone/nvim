@@ -4,15 +4,26 @@ _G.nvim = {
 	key = key,
 }
 
--- 插件管理
-local pack = require("core.1_pack")
-_G.pack_add = pack.add
+-- 插件管理：lazy.nvim bootstrap
+local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
+if not (vim.uv or vim.loop).fs_stat(lazypath) then
+	vim.fn.system({
+		"git",
+		"clone",
+		"--filter=blob:none",
+		"--branch=stable",
+		"https://github.com/folke/lazy.nvim.git",
+		lazypath,
+	})
+end
+vim.opt.rtp:prepend(lazypath)
 
 require("core")
 
-require("base.plugins")
-
-require("custom")
+require("lazy").setup({
+	{ import = "base.plugins" },
+	{ import = "custom" },
+	{ import = "base.post" },
+})
 
 require("base.lsp")
-require("base.post")

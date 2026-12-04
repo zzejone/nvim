@@ -1,6 +1,22 @@
-pack_add({
-	"windwp/nvim-spectre",
-})
+return {
+	{
+		"windwp/nvim-spectre",
+		lazy = true,
+		dependencies = { "nvim-lua/plenary.nvim" },
+		init = function()
+			nvim.key.group("<leader>s", "替换")
+		end,
+		keys = {
+			{
+				"<leader>sr",
+				function()
+					require("spectre").toggle()
+				end,
+				desc = "全局搜索替换",
+			},
+		},
+		config = function()
+
 require("spectre").setup({
 	open_cmd = "vnew", -- can also be a lua function
 	live_update = true, -- auto execute search again when you write to any file in vim
@@ -13,8 +29,6 @@ require("spectre").setup({
 		},
 	},
 })
-
-nvim.key.group("<leader>s", "替换")
-nvim.key.map("n", "<leader>sr", function()
-	require("spectre").toggle()
-end, { desc = "全局搜索替换" })
+		end,
+	},
+}

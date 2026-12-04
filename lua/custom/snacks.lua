@@ -1,4 +1,8 @@
-pack_add("folke/snacks.nvim")
+return {
+	{
+		"folke/snacks.nvim",
+		lazy = false,
+		config = function()
 
 require("snacks").setup({
 	bigfile = { enabled = true },
@@ -13,3 +17,6 @@ require("snacks").setup({
 	statuscolumn = { enabled = true },
 	words = { enabled = true },
 })
+		end,
+	},
+}

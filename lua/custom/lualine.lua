@@ -1,6 +1,8 @@
-pack_add({
-	"nvim-lualine/lualine.nvim",
-})
+return {
+	{
+		"nvim-lualine/lualine.nvim",
+		lazy = false,
+		config = function()
 
 local function show_macro_recording()
 	local recording_register = vim.fn.reg_recording()
@@ -79,3 +81,6 @@ require("lualine").setup({
 	},
 	tabline = {},
 })
+		end,
+	},
+}

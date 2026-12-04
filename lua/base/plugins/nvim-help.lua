@@ -1,8 +1,17 @@
-pack_add({
-	"zzejone/nvim-help",
-	"MeanderingProgrammer/render-markdown.nvim",
-})
-require("help").setup()
+return {
+	{
+		"zzejone/nvim-help",
+		lazy = false,
+		init = function()
+			nvim.key.group("<leader>h", "帮助")
+		end,
+		keys = {
+			{ "<leader>hh", "<cmd>Help<cr>", desc = "帮助" },
+		},
+		config = function()
 
-nvim.key.group("<leader>h","帮助")
-nvim.key.map("n", "<leader>hh", "<cmd>Help<cr>", { desc = "帮助" })
+require("help").setup()
+		end,
+	},
+	{ "MeanderingProgrammer/render-markdown.nvim", lazy = false },
+}

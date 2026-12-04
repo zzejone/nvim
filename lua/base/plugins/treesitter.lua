@@ -1,6 +1,8 @@
-pack_add({
-	"nvim-treesitter/nvim-treesitter",
-})
+return {
+	{
+		"nvim-treesitter/nvim-treesitter",
+		lazy = false,
+		config = function()
 
 local pkgs = {
 	"astro",
@@ -59,3 +61,6 @@ require("nvim-treesitter").setup({
 })
 
 require("nvim-treesitter").install(pkgs)
+		end,
+	},
+}

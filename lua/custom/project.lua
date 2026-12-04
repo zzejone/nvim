@@ -1,6 +1,18 @@
-pack_add({
-	"nvim-telescope/telescope-project.nvim",
-})
+return {
+	{
+		"nvim-telescope/telescope-project.nvim",
+		lazy = true,
+		dependencies = { "nvim-telescope/telescope.nvim" },
+		keys = {
+			{
+				"<leader>p",
+				function()
+					require("telescope").extensions.project.project({})
+				end,
+				desc = "项目",
+			},
+		},
+		config = function()
 
 require("telescope").load_extension("project")
 
@@ -14,10 +26,6 @@ require("telescope").setup({
 		},
 	},
 })
-
-nvim.key.map("n", "<leader>p", function()
-	require("telescope").extensions.project.project({})
-end, { desc = "项目" })
 
 require("help").add(
 	"project/normal-mode",
@@ -49,3 +57,6 @@ Key 	Description
 <c-o> 	change current cd scope
 ]]
 )
+		end,
+	},
+}

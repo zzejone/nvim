@@ -1,38 +1,3 @@
-pack_add({
-	"zzjone/task-runner.nvim",
-	"nvim-lua/popup.nvim",
-	"nvim-lua/plenary.nvim",
-	"nvim-telescope/telescope.nvim",
-	"EthanJWright/vs-tasks.nvim",
-})
-
-nvim.key.group("<leader>t", "task")
-require("telescope").load_extension("vstask")
-
-require("vstask").setup({
-	cache_json_conf = false,
-	ignore_input_default = true,
-	config_dir = ".vscode",
-	terminal = "nvim",
-
-	term_opts = {
-		current = {
-			direction = "float",
-		},
-		vertical = {
-			direction = "vertical",
-			size = 80,
-		},
-		horizontal = {
-			direction = "horizontal",
-			size = 10,
-		},
-		tab = {
-			direction = "tab",
-		},
-	},
-})
-
 -- ============================================================
 -- 获取 nvim 启动时的根目录
 -- ============================================================
@@ -115,11 +80,50 @@ local function run_task()
 	)
 end
 
--- ============================================================
--- Keymap
--- ============================================================
+return {
+	{ "zzejone/task-runner.nvim", lazy = true, cmd = "TaskRun" },
+	{
+		"EthanJWright/vs-tasks.nvim",
+		lazy = true,
+		dependencies = {
+			"zzejone/task-runner.nvim",
+			"nvim-lua/popup.nvim",
+			"nvim-lua/plenary.nvim",
+			"nvim-telescope/telescope.nvim",
+		},
+		init = function()
+			nvim.key.group("<leader>t", "task")
+		end,
+		keys = {
+			{ "<leader>tl", run_task, desc = "Run project task", silent = true },
+		},
+		config = function()
 
-nvim.key.map("n", "<leader>tl", run_task, {
-	desc = "Run project task",
-	silent = true,
+require("telescope").load_extension("vstask")
+
+require("vstask").setup({
+	cache_json_conf = false,
+	ignore_input_default = true,
+	config_dir = ".vscode",
+	terminal = "nvim",
+
+	term_opts = {
+		current = {
+			direction = "float",
+		},
+		vertical = {
+			direction = "vertical",
+			size = 80,
+		},
+		horizontal = {
+			direction = "horizontal",
+			size = 10,
+		},
+		tab = {
+			direction = "tab",
+		},
+	},
 })
+		end,
+	},
+}

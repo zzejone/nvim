@@ -59,12 +59,42 @@ local function go_tag_transform_picker()
 		:find()
 end
 
-pack_add({
-	"ray-x/guihua.lua",
-	"neovim/nvim-lspconfig",
-	"nvim-treesitter/nvim-treesitter",
-	"ray-x/go.nvim",
-})
+return {
+	{
+		"ray-x/go.nvim",
+		lazy = true,
+		ft = "go",
+		dependencies = {
+			"ray-x/guihua.lua",
+			"neovim/nvim-lspconfig",
+			"nvim-treesitter/nvim-treesitter",
+			"nvim-telescope/telescope.nvim",
+			"mfussenegger/nvim-dap",
+		},
+		init = function()
+			nvim.key.group("<leader>lg", "go")
+		end,
+		keys = {
+			{ "<leader>lga", "<cmd>FieldAlignmentFix<cr>", desc = "内存对齐修复" },
+			{ "<leader>lgc", "<cmd>GoCmt<cr>", desc = "添加文档" },
+			{ "<leader>lgd", "<cmd>GoDoc<cr>", desc = "显示文档" },
+			{ "<leader>lgtr", "<cmd>GoRmTag<cr>", desc = "删除tag" },
+			{ "<leader>lgfs", "<cmd>GoFillStruct<cr>", desc = "填充struct" },
+			{ "<leader>lgfw", "<cmd>GoFillSwitch<cr>", desc = "填充switch" },
+			{ "<leader>lgfi", "<cmd>GoImpl<cr>", desc = "填充interface" },
+			{ "<leader>lgfe", "<cmd>GoIfErr<cr>", desc = "填充err" },
+			{ "<leader>lgfr", "<cmd>GoGenReturn<cr>", desc = "填充return" },
+			{ "<leader>lgg", "<cmd>GoGet<cr>", desc = "get" },
+			{ "<leader>lgl", "<cmd>GoLint<cr>", desc = "lint" },
+			{ "<leader>lgv", "<cmd>GoVet<cr>", desc = "显示隐藏错误" },
+			{ "<leader>lge", "<cmd>GoAddExpTest<cr>", desc = "生成测试文件" },
+			{ "<leader>lgh", "<esc>:GoDoc ", desc = "帮助文档" },
+			{ "<leader>lgm", "<cmd>GoModTidy<cr>", desc = "go mod tidy" },
+			{ "<leader>lgi", go_tidy_and_restart, desc = "go tidy + restart lsp" },
+			{ "<leader>lgtc", go_tag_transform_picker, desc = "转换tag" },
+			{ "<leader>lgta", "<cmd>GoAddTag -transform pascalcase<cr>", desc = "添加tag" },
+		},
+		config = function()
 
 require("go").setup({
 	disable_defaults = false, -- true|false when true set false to all boolean settings and replace all tables
@@ -186,24 +216,6 @@ require("go").setup({
 	iferr_vertical_shift = 4, -- defines where the cursor will end up vertically from the begining of if err statement
 	iferr_less_highlight = false, -- set to true to make 'if err != nil' statements less highlighted (grayed out)
 })
-
-nvim.key.group("<leader>lg", "go")
-
-nvim.key.map("n", "<leader>lga", "<cmd>FieldAlignmentFix<cr>", { desc = "内存对齐修复" })
-nvim.key.map("n", "<leader>lgc", "<cmd>GoCmt<cr>", { desc = "添加文档" })
-nvim.key.map("n", "<leader>lgd", "<cmd>GoDoc<cr>", { desc = "显示文档" })
-nvim.key.map("n", "<leader>lgtr", "<cmd>GoRmTag<cr>", { desc = "删除tag" })
-nvim.key.map("n", "<leader>lgfs", "<cmd>GoFillStruct<cr>", { desc = "填充struct" })
-nvim.key.map("n", "<leader>lgfw", "<cmd>GoFillSwitch<cr>", { desc = "填充switch" })
-nvim.key.map("n", "<leader>lgfi", "<cmd>GoImpl<cr>", { desc = "填充interface" })
-nvim.key.map("n", "<leader>lgfe", "<cmd>GoIfErr<cr>", { desc = "填充err" })
-nvim.key.map("n", "<leader>lgfr", "<cmd>GoGenReturn<cr>", { desc = "填充return" })
-nvim.key.map("n", "<leader>lgg", "<cmd>GoGet<cr>", { desc = "get" })
-nvim.key.map("n", "<leader>lgl", "<cmd>GoLint<cr>", { desc = "lint" })
-nvim.key.map("n", "<leader>lgv", "<cmd>GoVet<cr>", { desc = "显示隐藏错误" })
-nvim.key.map("n", "<leader>lge", "<cmd>GoAddExpTest<cr>", { desc = "生成测试文件" })
-nvim.key.map("n", "<leader>lgh", "<esc>:GoDoc ", { desc = "帮助文档" })
-nvim.key.map("n", "<leader>lgm", "<cmd>GoModTidy<cr>", { desc = "go mod tidy" })
-nvim.key.map("n", "<leader>lgi", go_tidy_and_restart, { desc = "go tidy + restart lsp" })
-nvim.key.map("n", "<leader>lgtc", go_tag_transform_picker, { desc = "转换tag" })
-nvim.key.map("n", "<leader>lgta", "<cmd>GoAddTag -transform pascalcase<cr>", { desc = "添加tag" })
+		end,
+	},
+}

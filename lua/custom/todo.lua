@@ -1,7 +1,14 @@
-pack_add({
-	"folke/trouble.nvim",
-	"folke/todo-comments.nvim",
-})
+return {
+	{
+		"folke/todo-comments.nvim",
+		lazy = false,
+		init = function()
+			nvim.key.group("<leader>t", "todo")
+		end,
+		keys = {
+			{ "<leader>td", "<cmd>Trouble todo<cr>", desc = "显示todo列表" },
+		},
+		config = function()
 
 require("todo-comments").setup({
 	signs = true, -- show icons in the signs column
@@ -75,6 +82,7 @@ require("todo-comments").setup({
 	},
 })
 
-nvim.key.group("<leader>t", "todo")
 
-nvim.key.map("n", "<leader>td", "<cmd>Trouble todo<cr>", { desc = "显示todo列表" })
+		end,
+	},
+}

@@ -1,6 +1,10 @@
-pack_add({
-	"mfussenegger/nvim-lint",
-})
+return {
+	{
+		"mfussenegger/nvim-lint",
+		lazy = true,
+		event = { "BufReadPre", "BufNewFile" },
+		config = function()
+
 local lint = require("lint")
 
 -- eslint 未安装时的处理：跳过对应语言的 lint，避免 ENOENT 报错
@@ -28,3 +32,6 @@ vim.api.nvim_create_autocmd({ "BufWritePost", "BufEnter" }, {
 		-- lint.try_lint "cspell"
 	end,
 })
+		end,
+	},
+}

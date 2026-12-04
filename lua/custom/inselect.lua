@@ -1,11 +1,49 @@
-pack_add({
-	-- 扩大缩小选择
-	"shushtain/incselect.nvim",
-})
-
-nvim.key.map("n", "<CR>", require("incselect").init)
-nvim.key.map("x", "<CR>", require("incselect").parent)
-nvim.key.map("x", "<S-CR>", require("incselect").child)
-nvim.key.map("x", "<Tab>", require("incselect").next)
-nvim.key.map("x", "<S-Tab>", require("incselect").prev)
-nvim.key.map("x", "<M-CR>", require("incselect").undo)
+return {
+	{
+		"shushtain/incselect.nvim",
+		lazy = true,
+		keys = {
+			{
+				"<CR>",
+				function()
+					require("incselect").init()
+				end,
+			},
+			{
+				"<CR>",
+				function()
+					require("incselect").parent()
+				end,
+				mode = "x",
+			},
+			{
+				"<S-CR>",
+				function()
+					require("incselect").child()
+				end,
+				mode = "x",
+			},
+			{
+				"<Tab>",
+				function()
+					require("incselect").next()
+				end,
+				mode = "x",
+			},
+			{
+				"<S-Tab>",
+				function()
+					require("incselect").prev()
+				end,
+				mode = "x",
+			},
+			{
+				"<M-CR>",
+				function()
+					require("incselect").undo()
+				end,
+				mode = "x",
+			},
+		},
+	},
+}

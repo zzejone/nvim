@@ -1,10 +1,13 @@
-pack_add({
-	"rafamadriz/friendly-snippets",
-	"L3MON4D3/LuaSnip",
-	"saghen/blink.cmp",
-	"https://github.com/saghen/blink.lib",
-	{ src = "https://github.com/saghen/blink.cmp", version = vim.version.range("^1") },
-})
+return {
+	{ "rafamadriz/friendly-snippets" },
+	{ "L3MON4D3/LuaSnip" },
+	{ "saghen/blink.cmp" },
+	{ "https://github.com/saghen/blink.lib" },
+	{
+		"https://github.com/saghen/blink.cmp",
+		version = "^1",
+		lazy = false,
+		config = function()
 
 require("luasnip.loaders.from_vscode").lazy_load()
 
@@ -61,3 +64,6 @@ blink.setup({
 vim.lsp.config("*", {
 	capabilities = blink.get_lsp_capabilities(),
 })
+		end,
+	},
+}

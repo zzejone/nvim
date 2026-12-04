@@ -1,6 +1,19 @@
-pack_add({
-	"rachartier/tiny-code-action.nvim",
-})
+return {
+	{
+		"rachartier/tiny-code-action.nvim",
+		lazy = true,
+		dependencies = { "nvim-telescope/telescope.nvim" },
+		keys = {
+			{
+				"<leader>la",
+				function()
+					require("tiny-code-action").code_action()
+				end,
+				mode = { "n", "x" },
+				desc = "lang code action",
+			},
+		},
+		config = function()
 
 require("tiny-code-action").setup({
 	--- The backend to use, currently only "vim", "delta", "difftastic", "diffsofancy" are supported
@@ -70,7 +83,6 @@ require("tiny-code-action").setup({
 		["codeAction"] = { "", { link = "DiagnosticWarning" } },
 	},
 })
-
-nvim.key.map({ "n", "x" }, "<leader>la", function()
-	require("tiny-code-action").code_action()
-end, { desc = "lang code action" })
+		end,
+	},
+}

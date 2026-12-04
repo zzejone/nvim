@@ -1,6 +1,10 @@
-pack_add({
-	"romus204/referencer.nvim",
-})
+return {
+	{
+		"romus204/referencer.nvim",
+		lazy = true,
+		event = { "BufReadPre", "BufNewFile" },
+		config = function()
+
 require("referencer").setup({
 	enable = true, -- enable after LSP attach
 	format = "  %d 次引用", -- format string for reference count
@@ -56,3 +60,6 @@ vim.lsp.config("gopls", {
         --
         -- Full list: https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#symbolkind
         --]]
+		end,
+	},
+}
